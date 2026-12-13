@@ -1,0 +1,43 @@
+{
+  "bookSourceComment": "哔哩小说 https://www.bilixs.com，定制小说站模板。\n● 详情页使用 og:novel 元数据及 .novel-info-content 简介；完整目录在详情页 /catalog，按主目录容器中的有效章节链接取卷目列表。\n● 本书目录实测有 699 条可读正文链接，另有 28 条 javascript:cid(0) 无效链接；所有卷目在一页内，无目录翻页。\n● 正文位于 .article-content，章节单页，无正文分页；下一篇链接会去下一章，因此不配置 nextContentUrl，避免正文串章。\n● 搜索入口为 /search.html?searchkey=，但本次请求触发 Cloudflare 验证页，无法实测解析结果，故不配置搜索。",
+  "bookSourceGroup": "网络小说",
+  "bookSourceName": "哔哩小说",
+  "bookSourceType": 0,
+  "bookSourceUrl": "https://www.bilixs.com",
+  "bookUrlPattern": "https?://www\\.bilixs\\.com/novel/[^/]+\\.html",
+  "concurrentRate": "1000",
+  "customOrder": 0,
+  "enabled": true,
+  "enabledCookieJar": true,
+  "enabledExplore": false,
+  "exploreUrl": "",
+  "header": "{\"User-Agent\":\"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/129.0.0.0 Safari/537.36\",\"Referer\":\"https://www.bilixs.com/\"}",
+  "lastUpdateTime": 0,
+  "respondTime": 180000,
+  "ruleBookInfo": {
+    "author": "meta[property$=author]@content",
+    "coverUrl": "meta[property$=image]@content",
+    "intro": ".novel-info-content@text",
+    "kind": "meta[property$=status]@content&&.novel-info-aux a[href^=/book/]@title",
+    "lastChapter": "meta[property$=latest_chapter_name]@content",
+    "name": "meta[property$=book_name]@content",
+    "tocUrl": "meta[property$=read_url]@content",
+    "updateTime": "meta[property$=update_time]@content",
+    "wordCount": ".novel-info-aux span.tag-link:contains(字)@text"
+  },
+  "ruleContent": {
+    "content": "div.article-content p@text",
+    "nextContentUrl": "",
+    "title": "h1.article-title@text"
+  },
+  "ruleExplore": {},
+  "ruleSearch": {},
+  "ruleToc": {
+    "chapterList": "#main > .content > .module > .box a.module-row-text[href^=/novel/]",
+    "chapterName": "a@text",
+    "chapterUrl": "a@href",
+    "nextTocUrl": ""
+  },
+  "searchUrl": "",
+  "weight": 0
+}

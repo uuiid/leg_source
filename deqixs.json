@@ -1,0 +1,64 @@
+{
+    "bookSourceComment": "得奇小说网（杰奇CMS模板）2026.10.31\n● 搜索：站点仅支持“完整书名”精确搜索，不支持模糊搜索；精确命中后站点直接 302 跳转到详情页，因此 bookList 用 .item 同时兼容“详情页”与“搜索结果列表”。\n● 详情页即目录页，目录超过 1000 章会分页（/书号/2），通过 #pages a.gr（下一页）翻页。\n● 正文每章被拆成多页（/书号/章节id_2.html …），用 .prenext 的“下一页”拼接，末页为“下一章”时自动结束。\n● 正文用 @textNodes 逐节点取行，并去掉行首的 &emsp; 缩进。",
+    "bookSourceGroup": "网络小说",
+    "bookSourceName": "得奇小说网",
+    "bookSourceType": 0,
+    "bookSourceUrl": "https://www.deqixs.org",
+    "bookUrlPattern": "https?://www\\.deqixs\\.org/\\d+/?",
+    "concurrentRate": "1000",
+    "customOrder": 0,
+    "enabled": true,
+    "enabledCookieJar": true,
+    "enabledExplore": true,
+    "exploreUrl": "玄幻::/sort/1/{{page}}.html&&仙侠::/sort/2/{{page}}.html&&都市::/sort/3/{{page}}.html&&历史::/sort/4/{{page}}.html&&军事::/sort/5/{{page}}.html&&科幻::/sort/6/{{page}}.html&&言情::/sort/7/{{page}}.html&&轻小说::/sort/8/{{page}}.html&&诸天无限::/sort/9/{{page}}.html&&游戏::/sort/10/{{page}}.html&&奇幻::/sort/11/{{page}}.html&&悬疑::/sort/12/{{page}}.html&&体育::/sort/13/{{page}}.html&&官场::/sort/14/{{page}}.html&&武侠::/sort/15/{{page}}.html&&现实::/sort/16/{{page}}.html&&完本::/quanben/{{page}}.html&&排行::/top.html",
+    "header": "{\"User-Agent\":\"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/129.0.0.0 Safari/537.36\"}",
+    "lastUpdateTime": 0,
+    "respondTime": 180000,
+    "ruleBookInfo": {
+        "author": ".itemtxt p a@text##作者：",
+        "coverUrl": ".item img@src",
+        "intro": ".des.0@text",
+        "kind": ".itemtxt p.0@text",
+        "lastChapter": ".itemtxt ul li:first-child a@text",
+        "name": ".itemtxt h1 a@text",
+        "tocUrl": "",
+        "wordCount": ".itemtxt p span.2@text"
+    },
+    "ruleContent": {
+        "content": ".con@textNodes##(?m)^[\\p{Zs}\\t]+",
+        "nextContentUrl": ".prenext a:contains(下一页)@href",
+        "title": ".submenu h1@text##^.+?>\\s*|（\\s*\\d+\\s*/\\s*\\d+\\s*）"
+    },
+    "ruleExplore": {
+        "author": "p a@text##作者：",
+        "bookList": ".item",
+        "bookUrl": "a@href##\\#.*",
+        "coverUrl": "img@src",
+        "intro": "",
+        "kind": "p.0@text",
+        "lastChapter": "ul li:first-child a@text",
+        "name": "h3 a@text",
+        "updateTime": "ul li:first-child i@text",
+        "wordCount": "p span.2@text"
+    },
+    "ruleSearch": {
+        "author": "p a@text##作者：",
+        "bookList": ".item",
+        "bookUrl": "a@href##\\#.*",
+        "coverUrl": "img@src",
+        "intro": "",
+        "kind": "p.0@text",
+        "lastChapter": "ul li:first-child a@text",
+        "name": "h1 a@text||h3 a@text",
+        "updateTime": "ul li:first-child i@text",
+        "wordCount": "p span.2@text"
+    },
+    "ruleToc": {
+        "chapterList": "#list li",
+        "chapterName": "a@text",
+        "chapterUrl": "a@href",
+        "nextTocUrl": "#pages a.gr@href##^#$"
+    },
+    "searchUrl": "/modules/article/search.php?searchkey={{key}}&action=login&searchtype=articlename",
+    "weight": 0
+}

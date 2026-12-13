@@ -1,0 +1,53 @@
+{
+    "bookSourceComment": "台湾小说网 https://twkan.com 书页源（参考 twkan.json 重写）2026.11.29\n● 仅做「详情→目录→正文」，不设发现；搜索可用（/search/{{key}}/{{page}}.html）。\n● 站点有 Cloudflare 人机验证：jsLib 的 Ajax() 与 loginCheckJs 会在遇到 “Just a moment” 时拉起内置浏览器验证。\n● 详情信息全部取 og:novel:* 元数据；目录走 /ajax_novels/chapterlist/书号.html（详情页自身的目录列表已被截断为 30 余条，不可用）。\n● 搜索命中唯一结果时站点直接渲染详情页（.bookbox），因此 bookList 同时匹配 .newbox > ul > li 与 .bookbox。\n● 正文在 #txtcontent0，用 @html 取（阅读会自动剥离 script/style，正好去掉广告脚本），再交给排版器把 <br> 转成换行。\n● 部分章节正文首行重复了一遍章节名，用替换规则去掉。",
+    "bookSourceGroup": "网络小说",
+    "bookSourceName": "台湾小说网·书页",
+    "bookSourceType": 0,
+    "bookSourceUrl": "https://twkan.com",
+    "bookUrlPattern": "https?://twkan\\.com/book/\\d+\\.html",
+    "concurrentRate": "4000",
+    "customOrder": 0,
+    "enabled": true,
+    "enabledCookieJar": true,
+    "enabledExplore": false,
+    "exploreUrl": "",
+    "header": "{\"User-Agent\":\"Mozilla/5.0 (Linux; Android 9) Mobile Safari/537.36\",\"Referer\":\"https://twkan.com/\"}",
+    "jsLib": "var Regex = /Just a moment|onloadTurnstileCallback|正在進行安全驗證/;\nfunction Ajax(url) {\n    const { java } = this;\n    let result = java.ajax(url);\n    let retryCount = 0;\n    const maxRetries = 3;\n    while (Regex.test(result) && retryCount < maxRetries) {\n        retryCount++;\n        result = java.startBrowserAwait(url, '验证').body();\n    }\n    return result;\n}",
+    "lastUpdateTime": 0,
+    "loginCheckJs": "let original = result;\nlet url = result.url();\nlet ck = cookie.getCookie(url).split('; ').filter(item => !item.startsWith('jieqiVisitTime')).join('; ');\ncookie.setCookie(url, ck);\nif (result.code() == 403) java.toast('服务器拒绝访问，请检查网络状况！');\nif (Regex.test(original.body())) {\n    cookie.removeCookie(url);\n    result = java.startBrowserAwait(url, '验证', false);\n    if (/onloadTurnstileCallback/.test(original.body())) {\n        java.initUrl();\n        result = java.getStrResponse(null, null, false);\n    }\n}\nresult;",
+    "loginUrl": "https://twkan.com/book/80643.html",
+    "respondTime": 180000,
+    "ruleBookInfo": {
+        "author": "meta[property$=author]@content",
+        "coverUrl": "meta[property$=image]@content",
+        "intro": "meta[property$=description]@content##<[^>]*>",
+        "kind": "meta[property~=category|status]@content",
+        "lastChapter": "meta[property$=latest_chapter_name]@content",
+        "name": "meta[property$=book_name]@content",
+        "tocUrl": "@js:\"/ajax_novels/chapterlist/\" + baseUrl.match(/[0-9]+/)[0] + \".html\"",
+        "wordCount": ".booknav2@p.-2@text##\\s*\\|.*$"
+    },
+    "ruleContent": {
+        "content": "#txtcontent0@html",
+        "replaceRegex": "##^[\\s\\u3000]*第[\\d零一二三四五六七八九十百]+章[^\\n]{0,30}\\n",
+        "title": "h1@text"
+    },
+    "ruleExplore": {},
+    "ruleSearch": {
+        "author": "label.0@text||p:contains(作者) a@text",
+        "bookList": ".newbox > ul > li, .bookbox",
+        "bookUrl": "h3 a@href||h1 a@href",
+        "coverUrl": "img@data-src||img@src",
+        "intro": "ol@text",
+        "kind": "label!0@text||p:contains(分類) a@text",
+        "lastChapter": ".zxzj p a@text||#tab_chapters li:first-child a span@text",
+        "name": "h3 a@text||h1 a@text"
+    },
+    "ruleToc": {
+        "chapterList": "ul > li",
+        "chapterName": "a@text##\\s+$",
+        "chapterUrl": "a@href"
+    },
+    "searchUrl": "/search/{{key}}/{{page}}.html",
+    "weight": 0
+}

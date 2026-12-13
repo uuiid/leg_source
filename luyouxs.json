@@ -1,0 +1,62 @@
+{
+    "bookSourceComment": "路由小说 https://www.luyouxs.com 搜索为POST提交（站点有120秒搜索间隔限制，已关闭CookieJar）；章节内容分页通过 nextContentUrl 拼接；目录分页通过 #indexselect 下拉框获取。",
+    "bookSourceGroup": "网络小说",
+    "bookSourceName": "路由小说",
+    "bookSourceType": 0,
+    "bookSourceUrl": "https://www.luyouxs.com",
+    "concurrentRate": "",
+    "customOrder": 0,
+    "enabled": true,
+    "enabledCookieJar": false,
+    "enabledExplore": true,
+    "exploreUrl": "奇幻::/sort/1/{{page}}/&&武侠::/sort/2/{{page}}/&&仙侠::/sort/3/{{page}}/&&都市::/sort/4/{{page}}/&&军事::/sort/5/{{page}}/&&历史::/sort/6/{{page}}/&&体育::/sort/7/{{page}}/&&科幻::/sort/8/{{page}}/&&灵异::/sort/9/{{page}}/&&次元::/sort/10/{{page}}/&&言情::/sort/11/{{page}}/",
+    "header": "{\"User-Agent\": \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/129.0.0.0 Safari/537.36\"}",
+    "lastUpdateTime": "1758907516232",
+    "respondTime": 180000,
+    "ruleBookInfo": {
+        "author": "div.fix > p:contains(作者：) > a@text",
+        "coverUrl": "div.imgbox > img@src",
+        "intro": "div.desc@text",
+        "kind": "div.fix > p:contains(类别：)@text##类别：",
+        "lastChapter": "#chapter_news li:first-child a@text",
+        "name": "div.info div.top h1@text",
+        "tocUrl": "",
+        "wordCount": "div.fix > p:contains(字数：)@text##字数："
+    },
+    "ruleContent": {
+        "content": "#content p@text",
+        "nextContentUrl": "#next_url:contains(下一页)@href",
+        "nextPageUrl": "#next_url:contains(下一页)@href"
+    },
+    "ruleExplore": {
+        "author": "span.s4 > a@text",
+        "bookList": "ul.txt-list-row5 li",
+        "bookUrl": "span.s2 > a@href",
+        "coverUrl": "",
+        "intro": "",
+        "kind": "span.s1@text##[\\[\\]\\s]",
+        "lastChapter": "span.s3 > a@text",
+        "name": "span.s2 > a@text",
+        "updateTime": "span.s5@text",
+        "wordCount": ""
+    },
+    "ruleSearch": {
+        "author": "span.s4@text",
+        "bookList": "ul.txt-list-row5 li",
+        "bookUrl": "span.s2 > a@href",
+        "coverUrl": "",
+        "intro": "",
+        "kind": "span.s1@text##[\\[\\]\\s]",
+        "lastChapter": "span.s3 > a@text",
+        "name": "span.s2 > a@text",
+        "wordCount": ""
+    },
+    "ruleToc": {
+        "chapterList": "#chapter_list li",
+        "chapterName": "a@text",
+        "chapterUrl": "a@href",
+        "nextTocUrl": "#indexselect option:gt(0)@value"
+    },
+    "searchUrl": "/search/,{\"method\":\"POST\",\"body\":\"type=articlename&searchkey={{key}}\"}",
+    "weight": 0
+}

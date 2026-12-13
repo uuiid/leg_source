@@ -1,0 +1,43 @@
+{
+    "bookSourceComment": "黄金屋 https://www.huangjinwu.org 仅做「详情→目录→正文」，按需求不配置搜索与发现。\n● 详情页即目录页，每页 100 章，共 10 页（/novel/书号/N.html），用 div.pagination 的「下一页」翻目录。\n● 页面里有两个 id=chapterList（「最新章节」与「章节目录」），用 h2.flex-title 的相邻选择器只取真正的章节目录。\n● 正文在 #readerContent，每章被拆成多页（/novel/书号/章节id/N.html）；用 #nextChapter[href$=.html] 只匹配分页链接，最后一页的「下一页」指向下一章（不带 .html），天然终止。\n● 部分旧章节正文开头会重复一遍章节名（「第N章」+「名字」两行），用替换规则去掉。",
+    "bookSourceGroup": "网络小说",
+    "bookSourceName": "黄金屋",
+    "bookSourceType": 0,
+    "bookSourceUrl": "https://www.huangjinwu.org",
+    "bookUrlPattern": "https?://www\\.huangjinwu\\.org/novel/\\d+",
+    "concurrentRate": "1000",
+    "customOrder": 0,
+    "enabled": true,
+    "enabledCookieJar": true,
+    "enabledExplore": false,
+    "exploreUrl": "",
+    "header": "{\"User-Agent\":\"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/129.0.0.0 Safari/537.36\",\"Referer\":\"https://www.huangjinwu.org/\"}",
+    "lastUpdateTime": 0,
+    "respondTime": 180000,
+    "ruleBookInfo": {
+        "author": "meta[property$=author]@content",
+        "coverUrl": "meta[property$=image]@content",
+        "intro": "#detailIntroContent p:first-child@text",
+        "kind": "meta[property$=category]@content",
+        "lastChapter": "meta[property$=latest_chapter_name]@content",
+        "name": "meta[property$=book_name]@content",
+        "tocUrl": "",
+        "updateTime": "meta[property$=update_time]@content",
+        "wordCount": ".detail-meta span:contains(字数)@text##字数："
+    },
+    "ruleContent": {
+        "content": "#readerContent p:not(.reader-updated)@text##^第\\d+章\\s*\\n[^\\n]{0,25}\\n|\\(本章完\\)",
+        "nextContentUrl": "#nextChapter[href$=.html]@href",
+        "title": "#readerContent h1@text##\\s*\\(\\d+/\\d+\\)\\s*$"
+    },
+    "ruleExplore": {},
+    "ruleSearch": {},
+    "ruleToc": {
+        "chapterList": "h2.flex-title + ul.chapter-list li",
+        "chapterName": "a@text",
+        "chapterUrl": "a@href",
+        "nextTocUrl": "div.pagination a.page-link:contains(下一页)@href"
+    },
+    "searchUrl": "",
+    "weight": 0
+}

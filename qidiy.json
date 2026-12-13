@@ -1,0 +1,56 @@
+{
+    "bookSourceComment": "启迪小说 https://www.qidiy.com 2026.12.02\n● 不设发现；搜索可用：/search.html?keyWord={{key}}（GET，无翻页）。\n● 全站 Cloudflare 托管质询（Cf-Mitigated: challenge）。只能用 https，用 http 时 cf_clearance 带 Secure 不会被带上 → 会无限重复验证。\n● 首次访问会在 APP 内置浏览器里弹验证，勾选一次即可，之后靠 CookieJar 里的 cf_clearance 直连。\n● 详情取 og:novel:* 元数据；简介用 .info .desc（比 og:description 完整）。\n● 详情页有两个 ul.section-list：上面是最新章节列表，下面是正文列表（20 条/页）；用 h2:contains(正文) 的相邻兄弟锚定，只取正文目录。\n● 目录分页：/book/书号_N/ ，末页没有「下一页」，用 .listpage a:contains(下一页) 自然终止。\n● 正文在 #content，<br> 分行且每行独立文本节点，故用 @textNodes（顺带丢掉 read2()/read3() 广告脚本）；每页首行有「第X章 标题 (第n/m页)」、页尾有「（本章未完，请点击下一页继续阅读）」，用 ## 正则按页清掉。\n● 正文分页：下一页为 /book/书号/章节id/N.html，末页变成「下一章」，用 a:contains(下一页) 自动结束。",
+    "bookSourceGroup": "网络小说",
+    "bookSourceName": "启迪小说",
+    "bookSourceType": 0,
+    "bookSourceUrl": "https://www.qidiy.com",
+    "bookUrlPattern": "https?://www\\.qidiy\\.com/book/\\d+/?",
+    "concurrentRate": "4000",
+    "customOrder": 0,
+    "enabled": true,
+    "enabledCookieJar": true,
+    "enabledExplore": false,
+    "exploreUrl": "",
+    "header": "{\"User-Agent\":\"Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/129.0.0.0 Mobile Safari/537.36\",\"Referer\":\"https://www.qidiy.com/\"}",
+    "jsLib": "var Regex = /Just a moment|challenge-platform|__cf_chl|cf-mitigated|onloadTurnstileCallback|正在进行安全验证|正在進行安全驗證|進行安全驗證/;\nfunction Ajax(url) {\n    const { java } = this;\n    let result = java.ajax(url);\n    let retryCount = 0;\n    const maxRetries = 3;\n    while (Regex.test(result) && retryCount < maxRetries) {\n        retryCount++;\n        java.startBrowserAwait(url, '验证');\n        result = java.ajax(url);\n    }\n    return result;\n}",
+    "lastUpdateTime": 0,
+    "loginCheckJs": "if (result.code() == 403 || Regex.test(result.body())) {\n    const url = result.url();\n    const br = java.startBrowserAwait(url, '验证', false);\n    if (br != null) result = br;\n    if (Regex.test(result.body())) {\n        java.initUrl();\n        result = java.getStrResponse(null, null, false);\n    }\n}\nresult;",
+    "loginUrl": "https://www.qidiy.com/book/42260/",
+    "respondTime": 180000,
+    "ruleBookInfo": {
+        "author": "meta[property$=author]@content",
+        "coverUrl": "meta[property$=image]@content",
+        "intro": ".info .desc@text",
+        "kind": ".info .fix p:contains(类别)@text##类别：",
+        "lastChapter": "meta[property$=latest_chapter_name]@content",
+        "name": "meta[property$=book_name]@content",
+        "tocUrl": "",
+        "updateTime": "meta[property$=update_time]@content"
+    },
+    "ruleContent": {
+        "content": "#content@textNodes##^\\s*第[^\\n]*\\(第\\d+/\\d+页\\)|（本章未完，请点击下一页继续阅读）",
+        "nextContentUrl": ".m-bottom-opt a:contains(下一页)@href",
+        "title": ".reader-main h1@text"
+    },
+    "ruleExplore": {},
+    "ruleSearch": {
+        "author": "span.s4@text",
+        "bookList": "ul.txt-list-row5 li:has(span.s2 > a)",
+        "bookUrl": "span.s2 > a@href",
+        "coverUrl": "",
+        "intro": "",
+        "kind": "span.s1@text##[\\[\\]\\s]",
+        "lastChapter": "span.s3 > a@text",
+        "name": "span.s2 > a@text",
+        "updateTime": "span.s5@text",
+        "wordCount": ""
+    },
+    "ruleToc": {
+        "chapterList": "h2.layout-tit:contains(正文) + div.section-box ul.section-list li",
+        "chapterName": "a@text",
+        "chapterUrl": "a@href",
+        "nextTocUrl": ".listpage a:contains(下一页)@href"
+    },
+    "searchUrl": "/search.html?keyWord={{key}}",
+    "weight": 0
+}

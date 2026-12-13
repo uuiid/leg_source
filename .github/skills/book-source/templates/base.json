@@ -1,0 +1,42 @@
+{
+    "bookSourceComment": "站点名 https://www.example.com 书源 2026.12.02\n● 不设发现；搜索（能写就写，不能则留空）。\n● 详情取 og:novel:* 元数据（若无，改用详情页选择器）。\n● 目录：说明在详情页内 / 独立页 / 接口，是否有分页及为何这样取。\n● 正文：说明容器、是否多页、脏数据如何清洗。",
+    "bookSourceGroup": "网络小说",
+    "bookSourceName": "站点名",
+    "bookSourceType": 0,
+    "bookSourceUrl": "https://www.example.com",
+    "bookUrlPattern": "https?://www\\.example\\.com/book/\\d+",
+    "concurrentRate": "1000",
+    "customOrder": 0,
+    "enabled": true,
+    "enabledCookieJar": true,
+    "enabledExplore": false,
+    "exploreUrl": "",
+    "header": "{\"User-Agent\":\"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/129.0.0.0 Safari/537.36\",\"Referer\":\"https://www.example.com/\"}",
+    "lastUpdateTime": 0,
+    "respondTime": 180000,
+    "ruleBookInfo": {
+        "author": "meta[property$=author]@content",
+        "coverUrl": "meta[property$=image]@content",
+        "intro": "meta[property$=description]@content",
+        "kind": "meta[property~=category|status]@content",
+        "lastChapter": "meta[property$=latest_chapter_name]@content",
+        "name": "meta[property$=book_name]@content",
+        "tocUrl": "",
+        "wordCount": ""
+    },
+    "ruleContent": {
+        "content": "#content p@text",
+        "nextContentUrl": "",
+        "title": "h1@text"
+    },
+    "ruleExplore": {},
+    "ruleSearch": {},
+    "ruleToc": {
+        "chapterList": "#list li",
+        "chapterName": "a@text",
+        "chapterUrl": "a@href",
+        "nextTocUrl": ""
+    },
+    "searchUrl": "",
+    "weight": 0
+}
